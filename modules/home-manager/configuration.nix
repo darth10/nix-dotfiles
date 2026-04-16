@@ -21,13 +21,13 @@ in {
         [
           self.modules.homeManager.${username}
           self.modules.homeManager.${self.settings.editor}
-          self.modules.homeManager.clojure
-          self.modules.homeManager.kitty
-          self.modules.homeManager.lsp
+          # self.modules.homeManager.clojure
+          # self.modules.homeManager.kitty
+          # self.modules.homeManager.lsp
           self.modules.homeManager.npm
           self.modules.homeManager.pass
         ]
-        ++ lib.optionals (lib.hasSuffix "-linux" system) [self.modules.homeManager.gnome]
+        # ++ lib.optionals (lib.hasSuffix "-linux" system) [self.modules.homeManager.gnome]
         ++ lib.optionals (system == "x86_64-linux") [self.modules.homeManager.pcloud];
     };
   };
@@ -40,7 +40,7 @@ in {
         git
         gnupg
         htop
-        mise
+        # mise
         nh
         nixSettings
         packages
