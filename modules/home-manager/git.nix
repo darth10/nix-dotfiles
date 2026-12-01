@@ -1,5 +1,8 @@
 {...}: {
   flake.modules.homeManager.git = {pkgs, ...}: {
+    home.packages = [pkgs.git-graph];
+    home.shellAliases.ggr = "git-graph -n 20 -r";
+
     programs.git = {
       enable = true;
       lfs.enable = true;
