@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: extra-platforms = aarch64-linux
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+      - name: Flake check
+        run: nix flake check
+      - name: Formatting
+        run: nix fmt -- --check .
+      - name: Evaluate home-manager configurations
+        run: |
+          for system in x86_64-linux aarch64-linux aarch64-darwin; do
+            nix eval --raw ".#legacyPackages.$system.homeConfigurations.darth10.activationPackage.drvPath"
+            echo
+          done
