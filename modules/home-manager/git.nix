@@ -1,7 +1,7 @@
 {...}: {
   flake.modules.homeManager.git = {pkgs, ...}: {
     home.packages = [pkgs.git-graph];
-    home.shellAliases.ggr = "git-graph -n 20 -r";
+    home.shellAliases.ggr = "git-graph -n 50 -r";
 
     programs.git = {
       enable = true;
