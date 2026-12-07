@@ -31,6 +31,8 @@
       };
     };
 
+    xdg.dataFile."zinit/completions/_zinit".source = "${inputs.zinit}/_zinit";
+
     programs = {
       zsh = {
         enable = true;
