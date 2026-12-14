@@ -222,11 +222,11 @@
     "zinit": {
       "flake": false,
       "locked": {
-        "lastModified": 1794473548,
-        "narHash": "sha256-PNIPCI/OV4UetklI4Yk0pBQynr7pYt0Rz1uyabpwErM=",
+        "lastModified": 1796987613,
+        "narHash": "sha256-vCbN4hKCZq/baelaLndla9XS93q6cOA2MG6eCYviI5E=",
         "owner": "zdharma-continuum",
         "repo": "zinit",
-        "rev": "d7b10fcab51ea034aa7df5d241604b3e6bf46449",
+        "rev": "f596731343d05b5b28980aba7e93d88db0987cc3",
         "type": "github"
       },
       "original": {
