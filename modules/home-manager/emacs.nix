@@ -20,7 +20,7 @@
       packages = with pkgs; [
         aspell
         aspellDicts.en
-        python312Packages.grip
+        python3Packages.grip
         shellcheck
         html-tidy
 
